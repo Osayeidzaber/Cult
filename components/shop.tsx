@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "./product-card";
 import { Dropdown, itemClass } from "./dropdown";
+import { Rise } from "./motion";
 
 const tabs: string[] = ["All", "New", ...categories];
 const sorts = { featured: "Featured", low: "Price: low to high", high: "Price: high to low" } as const;
@@ -37,7 +38,7 @@ export function Shop({ initial = "All" }: { initial?: string }) {
       </div>
       <p className="mt-6 text-small text-ash">{list.length} {list.length === 1 ? "piece" : "pieces"}</p>
       <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-        {list.map((p) => <ProductCard key={p.slug} p={p} />)}
+        {list.map((p, i) => <Rise key={`${tab}-${sort}-${p.slug}`} i={i}><ProductCard p={p} /></Rise>)}
       </div>
     </>
   );

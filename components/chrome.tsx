@@ -92,7 +92,7 @@ export function Footer() {
         </div>
         <div className="text-small">
           <h3 className="font-semibold">Orders</h3>
-          <p className="mt-3 text-ash">Orders are confirmed by DM on Instagram. Delivery across Bangladesh.</p>
+          <p className="mt-3 text-ash">Thrifted one of one, no restocks. Orders confirmed by DM, delivery across Bangladesh.</p>
         </div>
       </div>
       <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-white/10 px-5 py-6 text-small text-ash sm:flex-row sm:justify-between">
