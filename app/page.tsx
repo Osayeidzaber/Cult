@@ -11,8 +11,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-
       <Curve text="One of one ✦ No restocks ✦ For the few ✦ " />
+
 
       <section className="mx-auto max-w-6xl px-5 pt-20">
         <div className="flex items-end justify-between gap-4">

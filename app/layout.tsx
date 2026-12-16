@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Inter_Tight } from "next/font/google";
 import { CartProvider } from "@/components/cart";
 import { Header, Footer } from "@/components/chrome";
@@ -22,9 +21,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={sans.variable}>
       <body className="bg-void font-sans text-ink antialiased">
-        <div className="scene" aria-hidden>
-          <Image src="/brand/scene.jpg" alt="" fill priority sizes="100vw" />
-        </div>
         <CartProvider>
           <Preloader />
           <Header />

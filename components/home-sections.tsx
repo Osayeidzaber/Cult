@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { categories, products } from "@/lib/products";
 import { IG, ArrowLink } from "./chrome";
-import { Rise, Count, Spot, Racks, Reveal } from "./motion";
+import { Rise, Count, Spot, Reveal } from "./motion";
 
 const cover: Record<string, string> = { Jackets: "/products/c7.jpg", Tops: "/products/c1.jpg", Bottoms: "/products/c2.jpg", Extras: "/brand/scene.jpg" };
 
@@ -11,10 +11,7 @@ export function Kinds() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-28">
       <h2 className="text-title font-semibold">Shop by kind</h2>
-      <div className="mt-8 hidden [@media(hover:hover)]:block">
-        <Racks items={categories.map((c) => ({ text: c, link: `/shop?c=${c}`, image: cover[c] }))} />
-      </div>
-      <div className="mt-8 grid grid-cols-2 gap-3 [@media(hover:hover)]:hidden">
+      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {categories.map((c, i) => (
           <Rise key={c} i={i}>
             <Link href={`/shop?c=${c}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl ring-1 ring-white/10 sm:aspect-[3/4]">
