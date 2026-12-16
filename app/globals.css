@@ -60,3 +60,5 @@ img { -webkit-user-drag: none; }
 }
 
 
+
+@keyframes fill { from { width: 0; } to { width: 100%; } }
