@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Img } from "@/components/img";
 import { AddForm } from "@/components/add-form";
-import { Tilt } from "@/components/tilt";
 import { ProductCard } from "@/components/product-card";
 import { Rise } from "@/components/motion";
 import { bySlug, products, statusLabel, taka } from "@/lib/products";
@@ -29,18 +28,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </nav>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-14">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10 md:sticky md:top-24 md:self-start">
-          <div className="absolute inset-0 hidden [@media(hover:hover)]:block"><Tilt src={p.image} alt={p.name} /></div>
-          <div className="[@media(hover:hover)]:hidden"><Img src={p.image} alt={p.name} style={p.pos ? { objectPosition: p.pos } : undefined} fill priority sizes="(min-width:768px) 55vw, 100vw" className={`object-cover ${p.status === "out" ? "grayscale" : ""}`} /></div>
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-panel md:sticky md:top-20 md:self-start">
+          <Img src={p.image} alt={p.name} style={p.pos ? { objectPosition: p.pos } : undefined} fill priority sizes="(min-width:768px) 55vw, 100vw" className={`object-cover ${p.status === "out" ? "opacity-50 grayscale" : ""}`} />
         </div>
 
         <div className="min-w-0 md:pt-4">
           <p className="text-small text-ash">{statusLabel[p.status]}</p>
-          <h1 className="mt-2 text-title font-semibold">{p.name}</h1>
-          <p className="mt-3 text-title font-medium tabular-nums text-ink/80">{taka(p.price)}</p>
+          <h1 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{p.name}</h1>
+          <p className="mt-3 text-lead tabular-nums text-ink/80">{taka(p.price)}</p>
           <p className="mt-6 max-w-[48ch] text-ink/75">{p.note}</p>
           <ul className="mt-6 flex flex-wrap gap-2 text-small">
-            {["One of one", "Cash on delivery", "2–5 day delivery"].map((t) => <li key={t} className="glass rounded-full px-3 py-1.5 text-ink/80">{t}</li>)}
+            {["One of one", "Cash on delivery", "2–5 day delivery"].map((t) => <li key={t} className="rounded-full bg-panel px-3 py-1.5 text-ink/80">{t}</li>)}
           </ul>
 
           <div className="mt-8"><AddForm p={p} /></div>
@@ -64,7 +62,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <section className="pt-24">
-        <h2 className="text-title font-semibold">You might also like</h2>
+        <h2 className="text-title font-semibold">You might also like.</h2>
         <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
           {more.map((x, i) => <Rise key={x.slug} i={i}><ProductCard p={x} /></Rise>)}
         </div>
