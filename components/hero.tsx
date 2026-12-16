@@ -30,12 +30,13 @@ export function Hero() {
   const p = fan[i];
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center px-5 pb-10 pt-20 text-center">
-      <Title align="center" text="THE CULT" className="whitespace-nowrap text-[clamp(3.5rem,14vw,10rem)] font-extrabold leading-[0.9] tracking-[-0.05em]" />
-      <motion.p {...fade(0.35, ready)} className="mt-6 max-w-[32ch] text-lead text-ink/75">
+    <section className="relative mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-12 px-5 pb-10 pt-20 text-center md:grid-cols-[1.1fr_1fr] md:text-left">
+      <div className="flex flex-col items-center md:items-start">
+      <Title text="THE CULT" className="w-fit whitespace-nowrap text-[clamp(3.5rem,9.5vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.05em]" />
+      <motion.p {...fade(0.35, ready)} className="mt-6 text-body text-ink/75 sm:whitespace-nowrap sm:text-lead">
         Thrifted one of one, posted by the inch. For the few.
       </motion.p>
-      <motion.div {...fade(0.5, ready)} className="mt-8 flex items-center justify-center gap-3">
+      <motion.div {...fade(0.5, ready)} className="mt-8 flex items-center justify-center gap-3 md:justify-start">
         <Link href="/shop" className="press group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2 pl-6 pr-2 font-semibold text-void hover:bg-white">
           Shop all
           <span aria-hidden className="grid size-9 place-items-center rounded-full bg-void text-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45">→</span>
@@ -43,10 +44,12 @@ export function Hero() {
         <Link href="/#order" className="press glass whitespace-nowrap rounded-full px-6 py-3.5 font-semibold hover:bg-white/10">How to order</Link>
       </motion.div>
 
+      </div>
+
       {/* the fan: tap or swipe the side cards forward, tap the front card to open it */}
-      <motion.div {...fade(0.65, ready)} className="relative mt-12 w-full max-w-3xl"
+      <motion.div {...fade(0.65, ready)} className="relative w-full"
         onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-        <div className="relative mx-auto aspect-[4/5] w-[min(11.5rem,46vw)] md:w-[13.5rem]">
+        <div className="relative mx-auto aspect-[4/5] w-[min(11.5rem,46vw)] md:w-[15rem]">
           {fan.map((s, k) => {
             const seat = seats[(k - i + fan.length) % fan.length];
             const front = seat.z === 3;
