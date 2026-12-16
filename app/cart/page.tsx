@@ -19,7 +19,7 @@ export default function CartPage() {
 
   if (code) return (
     <section className="mx-auto max-w-xl px-5 pt-36 text-center">
-      <h1 className="text-display font-semibold">Order sent.</h1>
+      <h1 className="text-title font-bold">Order sent.</h1>
       <p className="mt-4 text-ash">Your order code is <span className="font-semibold tabular-nums text-ink">{code}</span>. We'll DM you on Instagram to confirm and arrange delivery.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <a href={IG} className="press whitespace-nowrap rounded-full bg-ink px-6 py-3 font-semibold text-void hover:bg-white">Open Instagram</a>
@@ -30,7 +30,7 @@ export default function CartPage() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pt-32">
-      <h1 className="text-display font-semibold">Your bag.</h1>
+      <h1 className="text-display font-bold">Bag</h1>
       <ol aria-label="Checkout steps" className="mt-6 flex items-center gap-2 text-small">
         {["Bag", "Delivery", "Confirmed by DM"].map((t, i) => (
           <li key={t} className="flex items-center gap-2">

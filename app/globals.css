@@ -1,65 +1,70 @@
 @import "tailwindcss";
 
-/* One system: pure black, soft white, one grey, raised panels. Calm, like a product page. */
+/* LORVI's system, flipped dark: same type, shapes and motion; smoke and indigo instead of pearl and pink */
 @theme {
-  --color-ink: #ece8e1;
-  --color-void: #000000;
-  --color-ash: #8a857d;
-  --color-panel: #0e0e0d;
-  --color-raise: #171715;
+  --color-ink: #f4f4f6;
+  --color-void: #09090b;
+  --color-ash: #8e8e99;
+  --color-panel: #141418;
+  --color-raise: #1c1c22;
+  --color-iris: #8b8ff8;
+  --color-few: #ff4d8d;
 
   --font-sans: var(--f-sans), system-ui, sans-serif;
-  --font-serif: var(--f-serif), Georgia, serif;
-  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --text-display: clamp(3.5rem, 9vw, 8rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(2rem, 4vw, 3.25rem);
+  --text-display: clamp(2.75rem, 7vw, 6.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.75rem, 3.2vw, 2.75rem);
   --text-title--line-height: 1.05;
-  --text-title--letter-spacing: -0.01em;
-  --text-label: 0.6875rem;
-  --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.22em;
-  --text-lead: clamp(1.1rem, 1.6vw, 1.35rem);
-  --text-lead--line-height: 1.45;
+  --text-title--letter-spacing: -0.025em;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.5;
   --text-body: 1.0625rem;
-  --text-body--line-height: 1.5;
-  --text-small: 0.875rem;
+  --text-body--line-height: 1.55;
+  --text-small: 0.9375rem;
   --text-small--line-height: 1.4;
 }
 
-html { background: #000; color-scheme: dark; overflow-x: clip; scrollbar-color: #333 transparent; -webkit-tap-highlight-color: transparent; }
+html { background: var(--color-void); color-scheme: dark; overflow-x: clip; scrollbar-color: #2c2c36 transparent; -webkit-tap-highlight-color: transparent; }
 body { font-size: var(--text-body); }
-/* every heading is the thin serif; labels are tiny spaced capitals */
-h1, h2, .serif { font-family: var(--font-serif); font-weight: 300 !important; letter-spacing: -0.01em; }
-.label { font-size: var(--text-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-ash); }
-::selection { background: #ece8e1; color: #000; }
-:focus-visible { outline: 2px solid #f5f5f7; outline-offset: 3px; border-radius: 12px; }
+::selection { background: #f4f4f6; color: #09090b; }
+:focus-visible { outline: 2px solid var(--color-iris); outline-offset: 3px; border-radius: 8px; }
 a, button, label, summary, [role="tab"], [role="menuitem"] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 img { -webkit-user-drag: none; }
 
-/* translucent material: used for the nav, menus and floating bars */
-.glass {
-  background: rgb(22 22 23 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.08);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-}
-.glass-menu { background: rgb(22 22 23 / 0.94); }
+/* ── The one gradient. Silver haze top-left, smoke centre, an indigo ribbon
+   bottom-right, film grain. Every branded surface uses exactly this. ── */
+.wash { position: relative; isolation: isolate; background: #0b0b0e; overflow: hidden; }
+.mesh { position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(42% 58% at 18% 6%, hsl(240 10% 70% / .22) 0%, hsl(240 10% 70% / .16) 22%, hsl(240 10% 70% / .09) 46%, hsl(240 10% 70% / .03) 70%, hsl(240 10% 70% / 0) 100%),
+  radial-gradient(32% 62% at 84% 100%, hsl(243 75% 58% / .55) 0%, hsl(243 75% 55% / .38) 24%, hsl(243 75% 50% / .2) 48%, hsl(243 75% 45% / .07) 72%, hsl(243 75% 40% / 0) 100%),
+  radial-gradient(38% 44% at 66% 34%, hsl(262 50% 40% / .22) 0%, hsl(262 50% 40% / .1) 45%, hsl(262 50% 40% / 0) 100%),
+  #0b0b0e; }
+.mesh::after { content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-.press { transition: transform 200ms var(--ease-out), background-color 200ms, border-color 200ms, color 200ms, opacity 200ms; }
-.press:active { transform: scale(0.97); }
+.shadow-deep { box-shadow: 0 30px 70px -28px rgb(0 0 0 / 0.85), 0 8px 20px -10px hsl(243 60% 30% / 0.45); }
+.shadow-deep-sm { box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.8); }
+
+/* translucent material for menus and floating bars */
+.glass { background: rgb(20 20 24 / 0.78); border: 1px solid rgb(255 255 255 / 0.08); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); }
+.glass-menu { background: rgb(20 20 24 / 0.95); }
+
+.press { transition: transform 160ms var(--ease-out), background-color 150ms, box-shadow 150ms, color 150ms; }
+.press:active { transform: scale(0.96); }
+
+@keyframes pulse { 0% { transform: scale(1); } 35% { transform: scale(1.16); } 100% { transform: scale(1); } }
+.bag-pulse { animation: pulse 420ms var(--ease-out); }
 
 @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
-.pop { animation: pop 220ms var(--ease-out) both; transform-origin: top; }
+.pop { animation: pop 200ms var(--ease-out) both; transform-origin: top; }
 
-.skeleton { background: linear-gradient(100deg, #111 30%, #1c1c1e 50%, #111 70%) 0 0 / 300% 100%; animation: sheen 1.4s ease-in-out infinite; }
+.split-parent > div, .split-parent .split-line { padding-bottom: 0.08em; }
+
+.skeleton { background: linear-gradient(100deg, #141418 30%, #1e1e25 50%, #141418 70%) 0 0 / 300% 100%; animation: sheen 1.4s ease-in-out infinite; }
 @keyframes sheen { from { background-position: 100% 0; } to { background-position: 0 0; } }
-
-.rail { scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 1.25rem)); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > * { scroll-snap-align: start; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }

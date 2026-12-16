@@ -3,22 +3,16 @@ import Image from "next/image";
 import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/product-card";
 import { IG } from "@/components/chrome";
-import { Rise, Reveal, Count } from "@/components/motion";
+import { Mesh } from "@/components/mesh";
+import { Rise, Count, Spot } from "@/components/motion";
 import { Hero } from "@/components/hero";
 
 const cover: Record<string, string> = { Jackets: "/products/c7.jpg", Tops: "/products/c1.jpg", Bottoms: "/products/c2.jpg", Extras: "/brand/scene.jpg" };
-
-function Head({ title, sub, href }: { title: string; sub?: string; href?: string }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        {sub && <p className="label">{sub}</p>}
-        <h2 className="mt-4 text-title">{title}</h2>
-      </div>
-      {href && <Link href={href} className="label whitespace-nowrap underline decoration-ink/20 underline-offset-8 transition-colors duration-500 hover:text-ink">View all</Link>}
-    </div>
-  );
-}
+const steps = [
+  ["Pick your piece", "Choose it and your size. There’s only one, so the bag doesn’t hold it for long."],
+  ["Place the order", "Your name, number and address. No account, no card."],
+  ["We DM to confirm", "We message you on Instagram, then deliver. Pay cash at your door."],
+];
 
 export default function Home() {
   const fresh = products.filter((p) => p.isNew);
@@ -26,28 +20,44 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* the latest: a horizontal rail, swipe on phones */}
-      <section className="pt-40">
-        <div className="mx-auto max-w-6xl px-5"><Head title="Recently found" sub="New arrivals" href="/shop?c=New" /></div>
-        <div className="rail mt-10 flex gap-4 overflow-x-auto px-5 pb-4 sm:gap-5 xl:px-[calc((100vw-72rem)/2+1.25rem)]">
-          {fresh.map((p, i) => (
-            <Rise key={p.slug} i={i} className="w-[68vw] shrink-0 sm:w-72"><ProductCard p={p} /></Rise>
+      <section className="border-b border-white/10">
+        <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-white/10 px-2 sm:px-5">
+          {([[6235, "", "in the cult"], [products.length, "", "pieces on the rack"], [0, "", "restocks, ever"]] as [number, string, string][]).map(([n, s, l]) => (
+            <div key={l} className="px-3 py-8 text-center sm:py-10">
+              <p className="text-title font-bold tabular-nums"><Count to={n} suffix={s} /></p>
+              <p className="mt-1 text-small text-ash">{l}</p>
+            </div>
           ))}
+        </div>
+        <div className="border-t border-white/10 bg-ink px-5 py-3 text-small font-semibold text-void sm:tracking-[0.15em]">
+          <p className="text-balance text-center">ONE OF ONE · NO RESTOCKS · CASH ON DELIVERY · DELIVERY ACROSS BANGLADESH</p>
         </div>
       </section>
 
-      {/* categories: big calm tiles, the photo eases in on hover */}
-      <section className="mx-auto max-w-6xl px-5 pt-40">
-        <Head title="The collection" sub="By kind" />
+      <section className="mx-auto max-w-6xl px-5 pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <h2 className="text-title font-bold">Just dug out</h2>
+          <Link href="/shop?c=New" className="whitespace-nowrap text-small font-semibold text-ash hover:text-ink">See all new →</Link>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+          {fresh.slice(0, 8).map((p, i) => <Rise key={p.slug} i={i}><ProductCard p={p} /></Rise>)}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pt-32">
+        <h2 className="text-title font-bold">Shop by kind</h2>
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {categories.map((c, i) => (
             <Rise key={c} i={i}>
-              <Link href={`/shop?c=${c}`} className="group relative block aspect-[3/4] overflow-hidden bg-panel">
-                <Image src={cover[c]} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
-                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.75)_0%,rgb(0_0_0/0.15)_45%,transparent_70%)]" />
-                <span className="absolute inset-x-5 bottom-5">
-                  <span className="serif block text-[1.9rem] leading-none">{c}</span>
-                  <span className="label mt-2 block">{products.filter((p) => p.category === c).length} pieces</span>
+              <Link href={`/shop?c=${c}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-panel">
+                <Image src={cover[c]} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.8)_0%,rgb(0_0_0/0.2)_45%,transparent_70%)]" />
+                <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2 sm:inset-x-5 sm:bottom-5">
+                  <span className="min-w-0">
+                    <span className="block text-lead font-bold">{c}</span>
+                    <span className="text-small text-ink/70">{products.filter((p) => p.category === c).length} pieces</span>
+                  </span>
+                  <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-void transition-transform duration-300 group-hover:-rotate-45">→</span>
                 </span>
               </Link>
             </Rise>
@@ -55,46 +65,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* the statement: words light up as you read down */}
-      <section className="mx-auto max-w-6xl px-5 pt-48">
-        <div className="serif mx-auto max-w-[24ch] text-center text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.1]">
-          <Reveal>We don’t restock. We find it, shoot it, post it. Then it’s someone’s.</Reveal>
-        </div>
-        <dl className="mx-auto mt-20 grid max-w-3xl grid-cols-3 gap-4 border-t border-ink/10 pt-10 text-center">
-          {([[6235, "people in the cult"], [1, "of each piece"], [0, "restocks, ever"]] as [number, string][]).map(([n, l]) => (
-            <div key={l}>
-              <dd className="serif text-[clamp(2.25rem,5vw,3.75rem)] leading-none"><Count to={n} /></dd>
-              <dt className="label mt-3">{l}</dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* how to order: three raised panels */}
-      <section id="order" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-48">
-        <Head title="How to acquire a piece" sub="Ordering" />
-        <ol className="mt-10 grid gap-4 md:grid-cols-3">
-          {[
-            ["Pick", "Choose your piece and size, then add it to your bag."],
-            ["Send", "Place the order with your name, number and address."],
-            ["Confirm", "We DM you on Instagram and you pay cash on delivery."],
-          ].map(([t, d], i) => (
+      <section id="order" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-32">
+        <h2 className="max-w-[14ch] text-title font-bold">Ordering, in three steps</h2>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
+          {steps.map(([t, d], i) => (
             <Rise key={t} i={i}>
-              <li className="h-full list-none border-t border-ink/15 pt-8">
-                <span className="label tabular-nums">0{i + 1}</span>
-                <p className="serif mt-6 text-[2rem] leading-none">{t}</p>
-                <p className="mt-4 max-w-[30ch] text-ash">{d}</p>
-              </li>
+              <Spot className="h-full rounded-3xl border border-white/10 bg-panel p-7">
+                <span className="grid size-10 place-items-center rounded-full bg-ink text-small font-bold text-void">{i + 1}</span>
+                <p className="mt-8 text-lead font-bold">{t}</p>
+                <p className="mt-2 text-small text-ash">{d}</p>
+              </Spot>
             </Rise>
           ))}
-        </ol>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 pt-48 text-center">
-        <h2 className="text-display">For the <em className="italic">few.</em></h2>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
-          <Link href="/shop" className="press whitespace-nowrap border border-ink/30 px-9 py-4 text-[0.75rem] uppercase tracking-[0.28em] transition-colors duration-500 hover:bg-ink hover:text-void">Shop all</Link>
-          <a href={IG} className="label whitespace-nowrap underline decoration-ink/20 underline-offset-8 hover:text-ink">@enterthe_cult</a>
+      <section className="mx-auto max-w-6xl px-5 pt-32">
+        <div className="wash grid items-end gap-8 rounded-[2rem] p-7 sm:p-10 md:grid-cols-[1.3fr_1fr] md:p-12">
+          <Mesh />
+          <div>
+            <h2 className="max-w-[16ch] text-title font-bold">New pieces drop on Instagram first.</h2>
+            <p className="mt-4 max-w-[40ch] text-small text-ink/70">Follow to see them before they hit the site. DM us for fit, measurements or more photos.</p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <a href={IG} className="press whitespace-nowrap rounded-full bg-ink px-6 py-3.5 text-small font-semibold text-void hover:bg-white">Follow @enterthe_cult</a>
+            <a href="https://ig.me/m/enterthe_cult" className="press whitespace-nowrap rounded-full border border-white/20 px-6 py-3.5 text-small font-semibold hover:bg-white/10">Send a DM</a>
+          </div>
         </div>
       </section>
     </>

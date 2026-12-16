@@ -2,24 +2,30 @@ import Link from "next/link";
 import { Img } from "./img";
 import { Product, statusLabel, taka } from "@/lib/products";
 
-/** Quiet card: photo on a raised panel, name and price below. */
+const tone = { in: "bg-white text-void", few: "bg-few text-white", out: "bg-void text-ink ring-1 ring-white/20" };
+const dot = { in: "bg-emerald-500", few: "bg-white", out: "bg-ash" };
+
+export function StatusPill({ p }: { p: Product }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[0.75rem] font-semibold shadow-deep-sm sm:text-small ${tone[p.status]}`}>
+      <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${dot[p.status]}`} />
+      {statusLabel[p.status]}
+    </span>
+  );
+}
+
 export function ProductCard({ p }: { p: Product }) {
-  const out = p.status === "out";
   return (
     <Link href={`/product/${p.slug}`} className="group block min-w-0">
-      <div className="relative aspect-[4/5] overflow-hidden bg-panel">
-        <Img src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 60vw"
-          style={p.pos ? { objectPosition: p.pos } : undefined}
-          className={`object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03] ${out ? "opacity-50 grayscale" : ""}`} />
-        {p.status !== "in" && (
-          <span className="label absolute left-3 top-3 whitespace-nowrap bg-black/75 px-2.5 py-1.5 !text-ink">
-            {statusLabel[p.status]}
-          </span>
-        )}
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-panel sm:rounded-3xl">
+        <Img src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" style={p.pos ? { objectPosition: p.pos } : undefined}
+          className={`object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${p.status === "out" ? "opacity-60 grayscale" : ""}`} />
+        <div className="absolute left-2 top-2 sm:left-3 sm:top-3"><StatusPill p={p} /></div>
       </div>
-      <div className="mt-4 min-w-0 text-center">
-        <h3 className="serif truncate text-[1.35rem] leading-tight">{p.name}</h3>
-        <p className="label mt-1.5 tabular-nums">{taka(p.price)}</p>
+      <div className="mt-2.5 min-w-0 sm:mt-4 sm:px-1">
+        <h3 className="line-clamp-2 text-small font-semibold leading-snug transition-colors group-hover:text-iris sm:text-body">{p.name}</h3>
+        <p className="mt-1 text-small font-bold tabular-nums sm:mt-1.5">{taka(p.price)}</p>
+        <p className="text-[0.75rem] text-ash sm:text-small">{p.category} · one of one</p>
       </div>
     </Link>
   );

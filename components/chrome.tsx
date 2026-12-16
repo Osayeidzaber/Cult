@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useCart } from "./cart";
 import { categories } from "@/lib/products";
+import { Mesh } from "./mesh";
 
 export const IG = "https://www.instagram.com/enterthe_cult/";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Wordmark({ className = "" }: { className?: string }) {
-  return <span className={`serif text-[1.5rem] leading-none ${className}`}>The <em className="italic">Cult</em></span>;
+  return <span className={`font-semibold tracking-[-0.02em] ${className}`}>enterthe_<b className="font-extrabold">CULT</b></span>;
 }
 
 const links: [string, string][] = [["/shop", "Shop"], ...categories.map((c) => [`/shop?c=${c}`, c] as [string, string]), ["/#order", "How to order"]];
@@ -31,73 +32,51 @@ function BagIcon({ n }: { n: number }) {
   );
 }
 
-/** Thin, quiet nav. Translucent once you scroll; a full-screen sheet on phones. */
+/** LORVI's floating pill, dark: wide and clear over the hero, tightens into a solid pill on scroll. */
 export function Header() {
   const { lines } = useCart();
   const path = usePathname();
   const n = lines.reduce((s, l) => s + l.qty, 0);
+  const prev = useRef(n);
+  const [pulse, setPulse] = useState(0);
+  const [tight, setTight] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [solid, setSolid] = useState(false);
-  const last = useRef(0);
-  const [hidden, setHidden] = useState(false);
-
+  useEffect(() => { if (n > prev.current) setPulse((k) => k + 1); prev.current = n; }, [n]);
   useEffect(() => setMenu(false), [path]);
   useEffect(() => {
-    const on = () => {
-      const y = scrollY;
-      setSolid(y > 8);
-      setHidden((h) => (y > 240 && y > last.current + 6 ? true : y < last.current - 6 ? false : h));
-      last.current = y;
-    };
+    const on = () => setTight(scrollY > 24 || location.pathname !== "/");
     on(); addEventListener("scroll", on, { passive: true });
     return () => removeEventListener("scroll", on);
-  }, []);
-  useEffect(() => {
-    if (!menu) return;
-    document.documentElement.style.overflow = "hidden";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
-    addEventListener("keydown", esc);
-    return () => { document.documentElement.style.overflow = ""; removeEventListener("keydown", esc); };
-  }, [menu]);
-
+  }, [path]);
+  const nav: [string, string][] = [["/shop", "Shop all"], ["/shop?c=New", "New in"], ["/#order", "How to order"]];
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden && !menu ? "-translate-y-full" : ""}`}>
-      <div className={`transition-[background-color,backdrop-filter,border-color] duration-300 ${solid || menu ? "border-b border-white/[0.08] bg-black/80 backdrop-blur-xl" : "border-b border-transparent"}`}>
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5" aria-label="Main">
-          <Link href="/" aria-label="THE CULT home" className="text-[1.05rem]"><Wordmark /></Link>
-          <ul className="hidden items-center gap-8 text-[0.6875rem] uppercase tracking-[0.22em] text-ink/70 md:flex">
-            {links.map(([h, l]) => (
-              <li key={h}><Link href={h} className="transition-colors duration-200 hover:text-ink">{l}</Link></li>
-            ))}
-          </ul>
-          <div className="flex items-center gap-1">
-            <Link href="/cart" aria-label={`Bag, ${n} items`} className="press rounded-full text-ink/85 hover:text-ink"><BagIcon n={n} /></Link>
-            <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="Menu" className="press grid size-9 place-items-center md:hidden">
-              <span aria-hidden className="relative block h-3 w-[18px]">
-                <span className={`absolute left-0 h-px w-full bg-current transition-all duration-300 ease-out ${menu ? "top-1.5 rotate-45" : "top-0.5"}`} />
-                <span className={`absolute left-0 h-px w-full bg-current transition-all duration-300 ease-out ${menu ? "top-1.5 -rotate-45" : "top-[9px]"}`} />
-              </span>
-            </button>
-          </div>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 md:border-0 md:px-3 md:pt-3 ${tight || menu ? "border-white/10 bg-void md:bg-transparent" : "border-transparent"}`}>
+      <div className={`mx-auto flex h-14 w-full items-center justify-between px-4 md:h-auto md:rounded-full md:transition-[max-width,padding,background-color,box-shadow] md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] ${tight ? "md:max-w-3xl md:bg-panel/90 md:py-1.5 md:pl-4 md:pr-1.5 md:shadow-deep-sm md:ring-1 md:ring-white/10 md:backdrop-blur-xl" : "md:max-w-6xl md:py-3 md:pl-4 md:pr-2"}`}>
+        <Link href="/" aria-label="THE CULT home" className="text-[1.05rem]"><Wordmark /></Link>
+        <nav className="hidden items-center gap-1 text-small font-medium md:flex">
+          {nav.map(([h, l]) => <Link key={h} href={h} className="rounded-full px-3.5 py-2 text-ink/70 transition-colors hover:bg-white/10 hover:text-ink">{l}</Link>)}
         </nav>
+        <div className="flex items-center gap-2">
+          <Link key={pulse} href="/cart" aria-label={`Bag, ${n} items`}
+            className={`press ${pulse ? "bag-pulse " : ""}flex items-center gap-2 whitespace-nowrap rounded-full bg-ink py-2 pl-3.5 pr-2 text-small font-semibold text-void hover:bg-white`}>
+            Bag<span className="grid min-w-6 place-items-center rounded-full bg-void px-1.5 py-0.5 tabular-nums text-ink">{n}</span>
+          </Link>
+          <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="Menu" className="press grid size-9 place-items-center rounded-full bg-white/10 md:hidden">
+            <span aria-hidden className="relative block h-3 w-4">
+              <span className={`absolute left-0 h-0.5 w-full rounded bg-current transition-all duration-300 ${menu ? "top-[5px] rotate-45" : "top-0.5"}`} />
+              <span className={`absolute left-0 h-0.5 w-full rounded bg-current transition-all duration-300 ${menu ? "top-[5px] -rotate-45" : "top-[9px]"}`} />
+            </span>
+          </button>
+        </div>
       </div>
-
-      {/* phones: the sheet slides down and the links follow, one after another */}
       <AnimatePresence>
         {menu && (
-          <motion.div className="fixed inset-x-0 bottom-0 top-16 bg-[rgb(0_0_0/0.96)] backdrop-blur-2xl md:hidden"
-            initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.25 } }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
-            <ul className="px-8 pt-6">
-              {links.map(([h, l], i) => (
-                <motion.li key={h} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease, delay: 0.04 + i * 0.035 } }} exit={{ opacity: 0, transition: { duration: 0.1 } }}>
-                  <Link href={h} className="serif block py-2 text-[2.5rem] leading-tight text-ink/90 hover:text-ink">{l}</Link>
-                </motion.li>
-              ))}
-              <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.3 } }} className="mt-6 border-t border-white/10 pt-6">
-                <a href={IG} className="text-ash hover:text-ink">Instagram ↗</a>
-              </motion.li>
-            </ul>
-          </motion.div>
+          <motion.nav initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease } }} exit={{ opacity: 0, y: -8, transition: { duration: 0.14 } }}
+            className="border-t border-white/10 bg-void px-4 pb-5 pt-2 md:hidden">
+            {[...nav, ...categories.map((c) => [`/shop?c=${c}`, c] as [string, string])].map(([h, l]) => (
+              <Link key={h} href={h} className="block rounded-xl px-2 py-3 text-lead font-semibold text-ink/90 hover:bg-white/5">{l}</Link>
+            ))}
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>
@@ -106,36 +85,28 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="mt-48 border-t border-ink/10 text-[0.8125rem] leading-relaxed text-ash">
-      <div className="mx-auto max-w-6xl px-5 pb-8 pt-12">
-        <p className="border-b border-white/10 pb-6">Every piece is thrifted and one of one. Photos are of the actual item. Orders are confirmed by DM on Instagram; delivery across Bangladesh, cash on delivery.</p>
-        <div className="grid grid-cols-2 gap-8 py-8 sm:grid-cols-4">
-          <div>
-            <h3 className="label mb-4">Shop</h3>
-            <ul className="space-y-1.5">
-              <li><Link className="hover:text-ink hover:underline" href="/shop">Shop all</Link></li>
-              {categories.map((c) => <li key={c}><Link className="hover:text-ink hover:underline" href={`/shop?c=${c}`}>{c}</Link></li>)}
-            </ul>
-          </div>
-          <div>
-            <h3 className="label mb-4">Orders</h3>
-            <ul className="space-y-1.5">
-              <li><Link className="hover:text-ink hover:underline" href="/#order">How to order</Link></li>
-              <li><Link className="hover:text-ink hover:underline" href="/cart">Your bag</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="label mb-4">The Cult</h3>
-            <ul className="space-y-1.5">
-              <li><a className="hover:text-ink hover:underline" href={IG}>Instagram</a></li>
-              <li><a className="hover:text-ink hover:underline" href="https://ig.me/m/enterthe_cult">Send a DM</a></li>
-            </ul>
-          </div>
+    <footer className="wash mt-28">
+      <Mesh />
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-14 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 md:pt-16">
+        <div>
+          <p className="max-w-[12ch] text-title font-bold">For the few.</p>
+          <a href={IG} className="press mt-6 inline-block whitespace-nowrap rounded-full bg-ink px-6 py-3 text-small font-semibold text-void hover:bg-white">Follow @enterthe_cult</a>
         </div>
-        <div className="flex flex-col justify-between gap-2 border-t border-white/10 pt-6 sm:flex-row">
-          <span>© 2026 THE CULT. For the few.</span>
-          <span>Dhaka, Bangladesh</span>
+        <div className="text-small">
+          <h3 className="font-semibold">Shop</h3>
+          <ul className="mt-3 space-y-2 text-ink/70">
+            <li><Link className="hover:text-ink" href="/shop">Shop all</Link></li>
+            {categories.map((c) => <li key={c}><Link className="hover:text-ink" href={`/shop?c=${c}`}>{c}</Link></li>)}
+          </ul>
         </div>
+        <div className="text-small">
+          <h3 className="font-semibold">Orders</h3>
+          <p className="mt-3 text-ink/70">Thrifted, one of one, no restocks. Confirmed by DM on Instagram. Cash on delivery across Bangladesh.</p>
+        </div>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-3 border-t border-white/10 px-5 py-6 text-small text-ash sm:flex-row sm:items-center sm:justify-between">
+        <Wordmark />
+        <span>© 2026 THE CULT · Dhaka</span>
       </div>
     </footer>
   );
