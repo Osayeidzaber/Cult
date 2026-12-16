@@ -25,7 +25,7 @@ export function AddForm({ p }: { p: Product }) {
 
       {/* phones: the button stays at the bottom of the screen */}
       {/* phones: a glass bar pinned to the bottom with the price always in view */}
-      <div className="glass fixed inset-x-3 bottom-3 z-30 flex items-center gap-3 rounded-full p-1.5 pl-5 sm:static sm:mt-8 sm:border-0 sm:bg-none sm:p-0 sm:shadow-none sm:backdrop-blur-none">
+      <div className="glass glass-menu fixed inset-x-3 bottom-3 z-30 shadow-[0_-10px_40px_rgb(0_0_0/0.6)] flex items-center gap-3 rounded-full p-1.5 pl-5 sm:static sm:mt-8 sm:border-0 sm:!bg-none sm:p-0 sm:!shadow-none sm:backdrop-blur-none">
         <span className="shrink-0 font-semibold tabular-nums sm:hidden">{taka(p.price)}</span>
         <div className="relative flex-1 overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false}>
