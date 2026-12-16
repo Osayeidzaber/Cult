@@ -5,6 +5,7 @@ import { useCart } from "@/components/cart";
 import { Img } from "@/components/img";
 import { IG } from "@/components/chrome";
 import { bySlug, taka } from "@/lib/products";
+import StarBorder from "@/components/rb/StarBorder";
 
 const DELIVERY = { dhaka: 80, outside: 150 } as const;
 const field = "glass w-full rounded-2xl px-4 py-3 text-body placeholder:text-ash/70 focus:border-white/40 focus:outline-none";
@@ -31,6 +32,15 @@ export default function CartPage() {
   return (
     <section className="mx-auto max-w-6xl px-5 pt-32">
       <h1 className="text-display font-bold">Bag</h1>
+      <ol aria-label="Checkout steps" className="mt-6 flex items-center gap-2 text-small">
+        {["Bag", "Delivery", "Confirmed by DM"].map((t, i) => (
+          <li key={t} className="flex items-center gap-2">
+            <span className={`grid size-6 place-items-center rounded-full text-[0.7rem] font-bold ${i === 0 ? "bg-ink text-void" : "bg-white/10 text-ash"}`}>{i + 1}</span>
+            <span className={i === 0 ? "text-ink" : "text-ash"}>{t}</span>
+            {i < 2 && <span aria-hidden className="h-px w-6 bg-white/15" />}
+          </li>
+        ))}
+      </ol>
 
       {!ready ? (
         <div className="mt-10 space-y-3" aria-busy="true" aria-label="Loading your bag">
@@ -97,7 +107,7 @@ export default function CartPage() {
               <div className="flex justify-between"><dt className="text-ash">Delivery</dt><dd className="tabular-nums">{taka(DELIVERY[zone])}</dd></div>
               <div className="flex justify-between pt-2 text-body font-semibold"><dt>Total</dt><dd className="tabular-nums">{taka(subtotal + DELIVERY[zone])}</dd></div>
             </dl>
-            <button className="press w-full whitespace-nowrap rounded-full bg-ink py-4 font-semibold text-void hover:bg-white">Place order · cash on delivery</button>
+            <StarBorder as="div" color="#ffffff" duration={5} radius={999} className="w-full"><button className="press w-full whitespace-nowrap rounded-full bg-ink py-4 font-semibold text-void hover:bg-white">Place order · cash on delivery</button></StarBorder>
           </form>
         </div>
       )}

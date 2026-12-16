@@ -1,5 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
+
+// motion: grow out of the trigger, 220ms in, 150ms out, never linear
+export const menuIn = { opacity: 1, scale: 1, y: 0, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } } as const;
+export const menuOut = { opacity: 0, scale: 0.92, y: -6, transition: { duration: 0.15, ease: [0.4, 0, 1, 1] } } as const;
 
 /** Glass dropdown: closes on outside tap, Escape, or picking an item. */
 export function Dropdown({ label, children, align = "left", className = "" }: {
@@ -22,15 +27,19 @@ export function Dropdown({ label, children, align = "left", className = "" }: {
       <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}
         className={`press flex items-center gap-1.5 whitespace-nowrap ${className}`}>
         {label}
-        <svg viewBox="0 0 12 12" className={`size-3 transition-transform duration-200 ${open ? "rotate-180" : ""}`} aria-hidden>
+        <svg viewBox="0 0 12 12" className={`size-3 transition-transform duration-200 ease-out ${open ? "rotate-180" : ""}`} aria-hidden>
           <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      {open && (
-        <div role="menu" className={`glass glass-menu pop absolute top-full z-50 mt-2 min-w-52 rounded-2xl p-1.5 ${align === "right" ? "right-0" : "left-0"}`}>
-          {children(() => setOpen(false))}
-        </div>
-      )}
+      <AnimatePresence>
+        {open && (
+          <motion.div role="menu" initial={menuOut} animate={menuIn} exit={menuOut}
+            style={{ transformOrigin: align === "right" ? "top right" : "top left" }}
+            className={`glass glass-menu absolute top-full z-50 mt-2 min-w-52 rounded-2xl p-1.5 ${align === "right" ? "right-0" : "left-0"}`}>
+            {children(() => setOpen(false))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

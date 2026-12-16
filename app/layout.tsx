@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Inter_Tight } from "next/font/google";
 import { CartProvider } from "@/components/cart";
 import { Header, Footer } from "@/components/chrome";
+import { Preloader } from "@/components/preloader";
 import "./globals.css";
 
 const sans = Inter_Tight({ subsets: ["latin"], variable: "--f-sans" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Image src="/brand/scene.jpg" alt="" fill priority sizes="100vw" />
         </div>
         <CartProvider>
+          <Preloader />
           <Header />
           <main>{children}</main>
           <Footer />

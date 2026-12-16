@@ -59,6 +59,4 @@ img { -webkit-user-drag: none; }
   *, *::before, *::after { transition-duration: 1ms !important; animation: none !important; }
 }
 
-.marquee-track { animation: marquee 32s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+

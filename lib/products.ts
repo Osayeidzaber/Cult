@@ -1,5 +1,5 @@
 export type Status = "in" | "few" | "out";
-export type Category = "Jackets" | "Tops" | "Bottoms";
+export type Category = "Jackets" | "Tops" | "Bottoms" | "Extras";
 
 export type Product = {
   slug: string;
@@ -11,9 +11,10 @@ export type Product = {
   sizes: string[];
   note: string;
   isNew?: boolean;
+  pos?: string; // crop focus when the photo is a full outfit shot
 };
 
-export const categories: Category[] = ["Jackets", "Tops", "Bottoms"];
+export const categories: Category[] = ["Jackets", "Tops", "Bottoms", "Extras"];
 
 export const products: Product[] = [
   { slug: "washed-work-jacket-black", name: "Washed Work Jacket", category: "Jackets", price: 4850, image: "/products/c5.jpg", status: "few", sizes: ["M", "L", "XL"], note: "Boxy cropped work jacket in black canvas, sun-faded across the chest. Full zip, wide collar.", isNew: true },
@@ -22,6 +23,9 @@ export const products: Product[] = [
   { slug: "denim-bomber-light", name: "Denim Bomber", category: "Jackets", price: 4250, image: "/products/c8.jpg", status: "in", sizes: ["S", "M", "L", "XL"], note: "Light-wash denim bomber with dropped shoulders and a ribbed waistband.", isNew: true },
   { slug: "cropped-denim-jacket", name: "Cropped Denim Jacket", category: "Jackets", price: 3950, image: "/products/c4.jpg", status: "few", sizes: ["M", "L"], note: "Short, boxy denim jacket with a two-way zip and a wide collar." },
   { slug: "portrait-sweatshirt", name: "Portrait Sweatshirt", category: "Tops", price: 2650, image: "/products/c1.jpg", status: "out", sizes: ["M", "L", "XL"], note: "Heavyweight black crewneck with a full-colour portrait print." },
+  { slug: "hooded-zip-jacket-grey", name: "Hooded Zip Jacket", category: "Jackets", price: 4450, image: "/brand/scene.jpg", pos: "62% 22%", status: "few", sizes: ["L", "XL"], note: "Washed grey zip jacket with an oversized hood and dropped shoulders.", isNew: true },
+  { slug: "washed-black-wide-jeans", name: "Washed Black Wide Jeans", category: "Bottoms", price: 3450, image: "/brand/scene.jpg", pos: "58% 78%", status: "in", sizes: ["30", "32", "34"], note: "Faded black wide-leg jeans that stack at the ankle." },
+  { slug: "chunky-wallet-chain", name: "Chunky Wallet Chain", category: "Extras", price: 950, image: "/brand/scene.jpg", pos: "60% 58%", status: "in", sizes: ["One size"], note: "Heavy silver-tone wallet chain, clip to clip. Pairs with anything wide." },
   { slug: "portrait-wide-pants", name: "Portrait Wide Pants", category: "Bottoms", price: 3150, image: "/products/c2.jpg", status: "in", sizes: ["30", "32", "34"], note: "Cream wide-leg trousers with a printed portrait on the leg." },
 ];
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Img } from "@/components/img";
 import { AddForm } from "@/components/add-form";
+import { Tilt } from "@/components/tilt";
 import { ProductCard } from "@/components/product-card";
 import { Rise } from "@/components/motion";
 import { bySlug, products, statusLabel, taka } from "@/lib/products";
@@ -29,7 +30,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <div className="mt-6 grid gap-8 md:grid-cols-[1.15fr_1fr] md:gap-14">
         <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-white/5 ring-1 ring-white/10 md:sticky md:top-24 md:self-start">
-          <Img src={p.image} alt={p.name} fill priority sizes="(min-width:768px) 55vw, 100vw" className={`object-cover ${p.status === "out" ? "grayscale" : ""}`} />
+          <div className="absolute inset-0 hidden [@media(hover:hover)]:block"><Tilt src={p.image} alt={p.name} /></div>
+          <div className="[@media(hover:hover)]:hidden"><Img src={p.image} alt={p.name} style={p.pos ? { objectPosition: p.pos } : undefined} fill priority sizes="(min-width:768px) 55vw, 100vw" className={`object-cover ${p.status === "out" ? "grayscale" : ""}`} /></div>
         </div>
 
         <div className="min-w-0 md:pt-4">
@@ -37,9 +39,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-2 text-title font-semibold">{p.name}</h1>
           <p className="mt-3 text-title font-medium tabular-nums text-ink/80">{taka(p.price)}</p>
           <p className="mt-6 max-w-[48ch] text-ink/75">{p.note}</p>
+          <ul className="mt-6 flex flex-wrap gap-2 text-small">
+            {["One of one", "Cash on delivery", "2–5 day delivery"].map((t) => <li key={t} className="glass rounded-full px-3 py-1.5 text-ink/80">{t}</li>)}
+          </ul>
 
           <div className="mt-8"><AddForm p={p} /></div>
 
+          <a href="https://ig.me/m/enterthe_cult" className="mt-6 inline-flex items-center gap-2 text-small text-ash underline decoration-white/20 underline-offset-4 transition-colors duration-200 hover:text-ink">Ask about fit or more photos on Instagram ↗</a>
           <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
             {[
               ["Delivery", "Inside Dhaka in 2–3 days, outside Dhaka in 3–5 days. Cash on delivery."],
