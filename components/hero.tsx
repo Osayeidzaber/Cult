@@ -30,7 +30,7 @@ export function Hero() {
   const p = fan[i];
 
   return (
-    <section className="relative mx-auto grid min-h-[100svh] w-full max-w-6xl content-center items-center gap-12 px-5 pb-10 pt-20 text-center md:grid-cols-[1.1fr_1fr] md:text-left">
+    <section className="relative mx-auto grid min-h-[100svh] overflow-x-clip w-full max-w-6xl content-center items-center gap-12 px-5 pb-10 pt-20 text-center md:grid-cols-[1.1fr_1fr] md:text-left">
       <div className="flex flex-col items-center md:items-start">
       <Title text="THE CULT" className="w-fit whitespace-nowrap text-[clamp(3.5rem,9.5vw,8rem)] font-extrabold leading-[0.9] tracking-[-0.05em]" />
       <motion.p {...fade(0.35, ready)} className="mt-6 text-body text-ink/75 sm:whitespace-nowrap sm:text-lead">
