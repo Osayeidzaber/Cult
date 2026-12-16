@@ -63,16 +63,12 @@ export default function CartPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate font-medium">{x.p.name}</p>
-                      <p className="text-small text-ash">Size {x.size}</p>
+                      <p className="text-small text-ash">One of one</p>
                     </div>
                     <p className="shrink-0 tabular-nums">{taka(x.p.price * x.qty)}</p>
                   </div>
                   <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-                    <div className="glass flex items-center rounded-full">
-                      <button aria-label="One less" onClick={() => setQty(x.i, x.qty - 1)} disabled={x.qty <= 1} className="press grid size-9 place-items-center rounded-full disabled:opacity-30">−</button>
-                      <span className="w-6 text-center text-small tabular-nums">{x.qty}</span>
-                      <button aria-label="One more" onClick={() => setQty(x.i, x.qty + 1)} disabled={x.qty >= 5} className="press grid size-9 place-items-center rounded-full disabled:opacity-30">+</button>
-                    </div>
+                    
                     <button onClick={() => remove(x.i)} className="text-small text-ash hover:text-ink">Remove</button>
                   </div>
                 </div>

@@ -7,7 +7,7 @@ import { Mesh } from "./mesh";
 import { Title, useReady } from "./motion";
 import { bySlug, taka } from "@/lib/products";
 
-const slides = ["leather-bomber-black", "canvas-work-jacket-tan", "denim-bomber-light"].map((s) => bySlug(s)!);
+const slides = ["boxy-leather-jacket", "canvas-work-jacket", "boxy-denim-jacket"].map((s) => bySlug(s)!);
 // where each card sits in the fan: front, left, right
 const seats = [
   { x: "0%", y: 0, rotate: 0, scale: 1, z: 3, dim: 0 },

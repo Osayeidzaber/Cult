@@ -72,7 +72,7 @@ export function Shop({ initial = "All" }: { initial?: string }) {
               <span className={`relative h-5 w-9 rounded-full transition-colors duration-200 ${inStock ? "bg-ink" : "bg-white/15"}`}>
                 <span className={`absolute top-0.5 size-4 rounded-full transition-[left,background-color] duration-200 ease-out ${inStock ? "left-[18px] bg-void" : "left-0.5 bg-ink"}`} />
               </span>
-              In stock
+              Hide sold
             </button>
             <Dropdown align="right" label={<><span className="text-ash">Sort</span> {sorts[sort]}</>} className="glass rounded-full px-4 py-2.5 text-small">
               {(close) => (Object.keys(sorts) as Sort[]).map((s) => (

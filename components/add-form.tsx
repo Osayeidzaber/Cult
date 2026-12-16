@@ -13,7 +13,7 @@ export function AddForm({ p }: { p: Product }) {
 
   return (
     <div>
-      <p className="text-small text-ash">Size</p>
+      {p.sizes.length > 1 && (<><p className="text-small text-ash">Size</p>
       <div className="mt-2 flex flex-wrap gap-2">
         {p.sizes.map((s) => (
           <button key={s} type="button" disabled={out} aria-pressed={size === s} onClick={() => { setSize(s); setAdded(false); }}
@@ -21,7 +21,7 @@ export function AddForm({ p }: { p: Product }) {
             {s}
           </button>
         ))}
-      </div>
+      </div></>)}
 
       {/* phones: the button stays at the bottom of the screen */}
       {/* phones: a glass bar pinned to the bottom with the price always in view */}
@@ -32,14 +32,14 @@ export function AddForm({ p }: { p: Product }) {
             {added ? (
               <motion.div key="in" initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }} exit={{ y: 24, opacity: 0, transition: { duration: 0.15 } }}
                 className="flex items-center justify-end gap-3 sm:justify-between">
-                <span className="hidden text-small sm:inline"><span aria-hidden>✓ </span>In your bag · size {size}</span>
+                <span className="hidden text-small sm:inline"><span aria-hidden>✓ </span>In your bag</span>
                 <Link href="/cart" className="press whitespace-nowrap rounded-full bg-ink px-6 py-3.5 font-semibold text-void hover:bg-white">Checkout</Link>
               </motion.div>
             ) : (
               <motion.button key="add" type="button" disabled={out} exit={{ y: -24, opacity: 0, transition: { duration: 0.15 } }}
                 onClick={() => { if (!size) return; add({ slug: p.slug, size, qty: 1 }); setAdded(true); }}
                 className={`press w-full whitespace-nowrap rounded-full py-3.5 font-semibold transition-colors duration-200 sm:py-4 ${out ? "bg-white/10 text-ash" : size ? "bg-ink text-void hover:bg-white" : "bg-ink/85 text-void"}`}>
-                {out ? "Sold out" : size ? `Add to bag · ${size}` : "Pick a size above"}
+                {out ? "Sold out" : size ? "Add to bag" : "Pick a size above"}
               </motion.button>
             )}
           </AnimatePresence>

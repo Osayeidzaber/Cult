@@ -4,14 +4,14 @@ import { categories, products } from "@/lib/products";
 import { ProductCard } from "@/components/product-card";
 import { IG } from "@/components/chrome";
 import { Mesh } from "@/components/mesh";
-import { Rise, Count, Spot } from "@/components/motion";
+import { Rise, Count, Spot, Heading } from "@/components/motion";
 import { Hero } from "@/components/hero";
 
 const cover: Record<string, string> = { Jackets: "/products/c7.jpg", Tops: "/products/c1.jpg", Bottoms: "/products/c2.jpg", Extras: "/brand/scene.jpg" };
 const steps = [
-  ["Pick your piece", "Choose it and your size. There’s only one, so the bag doesn’t hold it for long."],
-  ["Place the order", "Your name, number and address. No account, no card."],
-  ["We DM to confirm", "We message you on Instagram, then deliver. Pay cash at your door."],
+  ["Check the inches", "Every piece is one size. Match the chest and length to a jacket you already own."],
+  ["Place the order", "Your name, number and address. First to order gets it."],
+  ["We DM to confirm", "We message you on Instagram, mark it SOLD, then deliver. Cash at your door."],
 ];
 
 export default function Home() {
@@ -22,21 +22,27 @@ export default function Home() {
 
       <section className="border-b border-white/10">
         <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-white/10 px-2 sm:px-5">
-          {([[6235, "", "in the cult"], [products.length, "", "pieces on the rack"], [0, "", "restocks, ever"]] as [number, string, string][]).map(([n, s, l]) => (
+          {([[6236, "", "in the cult"], [43, "K", "likes on one sweatshirt"], [0, "", "restocks, ever"]] as [number, string, string][]).map(([n, s, l]) => (
             <div key={l} className="px-3 py-8 text-center sm:py-10">
               <p className="text-title font-bold tabular-nums"><Count to={n} suffix={s} /></p>
               <p className="mt-1 text-small text-ash">{l}</p>
             </div>
           ))}
         </div>
-        <div className="border-t border-white/10 bg-ink px-5 py-3 text-small font-semibold text-void sm:tracking-[0.15em]">
-          <p className="text-balance text-center">ONE OF ONE · NO RESTOCKS · CASH ON DELIVERY · DELIVERY ACROSS BANGLADESH</p>
+        <div className="overflow-hidden border-t border-white/10 bg-ink py-3 text-small font-bold tracking-[0.15em] text-void">
+          <div className="marquee">
+            {[0, 1].map((k) => (
+              <p key={k} aria-hidden={k === 1} className="flex shrink-0 gap-8 pr-8 whitespace-nowrap">
+                {["ONE OF ONE", "NO RESTOCKS", "MEASURED IN INCHES", "CASH ON DELIVERY", "DM TO CONFIRM", "FOR THE FEW 🇧🇩"].map((t) => <span key={t}>{t} ✦</span>)}
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-24">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h2 className="text-title font-bold">Just dug out</h2>
+          <h2 className="text-title font-bold"><Heading text="Just dug out" /></h2>
           <Link href="/shop?c=New" className="whitespace-nowrap text-small font-semibold text-ash hover:text-ink">See all new →</Link>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
@@ -45,7 +51,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pt-32">
-        <h2 className="text-title font-bold">Shop by kind</h2>
+        <h2 className="text-title font-bold"><Heading text="Shop by kind" /></h2>
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {categories.map((c, i) => (
             <Rise key={c} i={i}>
@@ -66,7 +72,7 @@ export default function Home() {
       </section>
 
       <section id="order" className="mx-auto max-w-6xl scroll-mt-24 px-5 pt-32">
-        <h2 className="max-w-[14ch] text-title font-bold">Ordering, in three steps</h2>
+        <h2 className="max-w-[14ch] text-title font-bold"><Heading text="Ordering, in three steps" /></h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {steps.map(([t, d], i) => (
             <Rise key={t} i={i}>

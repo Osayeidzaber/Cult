@@ -30,9 +30,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       lines, removed, ready,
       add: (l) => {
         const i = lines.findIndex((x) => x.slug === l.slug && x.size === l.size);
-        save(i < 0 ? [...lines, l] : lines.map((x, j) => (j === i ? { ...x, qty: Math.min(5, x.qty + l.qty) } : x)));
+        save(i < 0 ? [...lines, l] : lines.map((x, j) => (j === i ? { ...x, qty: 1 } : x)));
       },
-      setQty: (i, qty) => save(lines.map((x, j) => (j === i ? { ...x, qty: Math.max(1, Math.min(5, qty)) } : x))),
+      setQty: (i, qty) => save(lines.map((x, j) => (j === i ? { ...x, qty: 1 } : x))),
       remove: (i) => { setRemoved({ line: lines[i], index: i }); save(lines.filter((_, j) => j !== i)); },
       // put it back in the same spot it left from
       undo: () => { if (!removed) return; const n = [...lines]; n.splice(removed.index, 0, removed.line); save(n); setRemoved(null); },

@@ -103,3 +103,11 @@ export function Reveal({ children }: { children: string }) {
 export function Racks({ items }: { items: { text: string; link: string; image: string }[] }) {
   return <div className="h-[28rem] sm:h-[32rem]"><FlowingMenu items={items} textColor="#f2f2f0" bgColor="transparent" marqueeBgColor="#f2f2f0" marqueeTextColor="#050506" borderColor="rgba(255,255,255,0.12)" /></div>;
 }
+
+/** Section heading: words rise out of a mask as it scrolls into view. */
+export function Heading({ text }: { text: string }) {
+  return (
+    <SplitText text={text} tag="span" splitType="words" mask trigger="view" delay={60} duration={0.9} ease="expo.out"
+      from={{ yPercent: 110 }} to={{ yPercent: 0 }} textAlign="left" className="!inline-block" />
+  );
+}

@@ -37,8 +37,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em]">{p.name}</h1>
           <p className="mt-3 text-lead tabular-nums text-ink/80">{taka(p.price)}</p>
           <p className="mt-6 max-w-[48ch] text-ink/75">{p.note}</p>
+          <dl className="mt-6 grid max-w-sm grid-cols-3 gap-2">
+            {p.fit.map(([k, v], i) => (
+              <Rise key={k} i={i}>
+                <div className="rounded-2xl border border-white/10 bg-panel px-3 py-3">
+                  <dt className="text-[0.75rem] text-ash">{k}</dt>
+                  <dd className="mt-0.5 font-bold tabular-nums">{v}&quot;</dd>
+                </div>
+              </Rise>
+            ))}
+          </dl>
           <ul className="mt-6 flex flex-wrap gap-2 text-small">
-            {["One of one", "Cash on delivery", "2–5 day delivery"].map((t) => <li key={t} className="rounded-full bg-panel px-3 py-1.5 text-ink/80">{t}</li>)}
+            {["One of one", "Measured in inches", "Cash on delivery"].map((t) => <li key={t} className="rounded-full bg-panel px-3 py-1.5 text-ink/80">{t}</li>)}
           </ul>
 
           <div className="mt-8"><AddForm p={p} /></div>
@@ -47,8 +57,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
             {[
               ["Delivery", "Inside Dhaka in 2–3 days, outside Dhaka in 3–5 days. Cash on delivery."],
-              ["Fit", "Boxy and slightly cropped. Size down for a closer fit."],
-              ["Care", "Cold wash inside out. Hang dry, no tumble."],
+              ["How to check fit", "Lay a jacket you own flat. Measure armpit to armpit and double it for chest, then collar to hem for length."],
+              ["Condition", "Thrifted and cleaned before posting. Any marks are shown in the photos. Ask for more on Instagram."],
             ].map(([t, d]) => (
               <details key={t} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-small font-medium">
