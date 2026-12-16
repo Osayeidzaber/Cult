@@ -50,8 +50,8 @@ export function Header() {
   }, [path]);
   const nav: [string, string][] = [["/shop", "Shop all"], ["/shop?c=New", "New in"], ["/#order", "How to order"]];
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 md:border-0 md:px-3 md:pt-3 ${tight || menu ? "border-white/10 bg-void/70 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none" : "border-transparent"}`}>
-      <div className={`mx-auto flex h-14 w-full items-center justify-between px-4 md:h-auto md:rounded-full md:transition-[max-width,padding,background-color,box-shadow] md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] ${tight ? "md:max-w-3xl md:py-1.5 md:pl-4 md:pr-1.5 md:glass" : "md:max-w-6xl md:py-3 md:pl-4 md:pr-2"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 md:border-0 md:px-3 md:pt-3 ${tight || menu ? "border-white/10 bg-[rgb(9_9_11/0.92)] backdrop-blur-xl md:bg-transparent md:backdrop-blur-none" : "border-transparent"}`}>
+      <div className={`mx-auto flex h-14 w-full items-center justify-between px-4 md:h-auto md:rounded-full md:transition-[max-width,padding,background-color,box-shadow] md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] ${tight ? "md:max-w-3xl md:py-1.5 md:pl-4 md:pr-1.5 md:glass md:glass-menu" : "md:max-w-6xl md:py-3 md:pl-4 md:pr-2"}`}>
         <Link href="/" aria-label="THE CULT home" className="text-[1.05rem]"><Wordmark /></Link>
         <nav className="hidden items-center gap-1 text-small font-medium md:flex">
           {nav.map(([h, l]) => <Link key={h} href={h} className="rounded-full px-3.5 py-2 text-ink/70 transition-colors hover:bg-white/10 hover:text-ink">{l}</Link>)}
