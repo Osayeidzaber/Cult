@@ -1,86 +1,73 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { Img } from "./img";
-import { Mesh } from "./mesh";
 import { Title, useReady } from "./motion";
-import { bySlug, taka } from "@/lib/products";
+import { products, taka } from "@/lib/products";
 
-const slides = ["boxy-leather-jacket", "canvas-work-jacket", "boxy-denim-jacket"].map((s) => bySlug(s)!);
-// where each card sits in the fan: front, left, right
-const seats = [
-  { x: "0%", y: 0, rotate: 0, scale: 1, z: 3, dim: 0 },
-  { x: "-46%", y: 28, rotate: -9, scale: 0.86, z: 2, dim: 0.35 },
-  { x: "46%", y: 28, rotate: 9, scale: 0.86, z: 1, dim: 0.35 },
-];
-const spring = { type: "spring", stiffness: 170, damping: 24, mass: 0.9 } as const;
-const fade = (d: number, on: boolean) => ({ initial: { opacity: 0, y: 14 }, animate: on ? { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const, delay: d } } : {} });
+const pieces = products.filter((p) => p.status === "in" && !p.pos);
+const ease = [0.16, 1, 0.3, 1] as const;
+const fade = (d: number, on: boolean) => ({ initial: { opacity: 0, y: 16 }, animate: on ? { opacity: 1, y: 0, transition: { duration: 0.7, ease, delay: d } } : {} });
 
+/** Split hero over the faded photo: the name on the left, a glass "on the rack" card on the right. */
 export function Hero() {
-  const [front, setFront] = useState(0);
-  const [hold, setHold] = useState(false);
   const ready = useReady();
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
   useEffect(() => {
-    if (hold || !ready) return;
-    const t = setTimeout(() => setFront((n) => (n + 1) % slides.length), 4200);
+    if (!ready || hold) return;
+    const t = setTimeout(() => setI((n) => (n + 1) % pieces.length), 3800);
     return () => clearTimeout(t);
-  }, [front, hold, ready]);
-  const p = slides[front];
+  }, [ready, hold, i]);
+  const p = pieces[i];
 
   return (
-    <section className="wash relative flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-28">
-      <Mesh />
-
-      <div className="mx-auto w-full max-w-7xl px-5 text-center">
-        <Title align="center" text="One of one. Then it’s gone." className="mx-auto max-w-[15ch] text-display font-bold text-balance" />
-      </div>
-
-      {/* the fan: tap a side card to bring it forward, tap the front one to open it */}
-      <div className="relative mx-auto mt-8 grid w-full max-w-5xl flex-1 place-items-center px-5 md:mt-4"
-        onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
-        <div className="relative aspect-[4/5] w-[min(17rem,60vw)] md:w-[18.5rem]">
-          {slides.map((s, k) => {
-            const seat = seats[(k - front + slides.length) % slides.length];
-            return (
-              <motion.button key={s.slug} type="button" aria-label={k === front ? `View ${s.name}` : `Show ${s.name}`}
-                onClick={() => (k === front ? (location.href = `/product/${s.slug}`) : setFront(k))}
-                initial={{ opacity: 0, y: 80, scale: 0.9 }}
-                animate={ready ? { opacity: 1, x: seat.x, y: seat.y, rotate: seat.rotate, scale: seat.scale } : {}}
-                transition={spring}
-                whileHover={seat.z === 3 ? { y: -6 } : { scale: seat.scale + 0.03 }}
-                whileTap={{ scale: seat.scale - 0.03 }}
-                style={{ zIndex: seat.z }}
-                className="absolute inset-0 overflow-hidden rounded-[1.75rem] bg-panel shadow-deep ring-1 ring-white/10">
-                <Img src={s.image} alt="" fill priority sizes="340px" className="object-cover" />
-                <span aria-hidden className="absolute inset-0 bg-black transition-opacity duration-500" style={{ opacity: seat.dim }} />
-              </motion.button>
-            );
-          })}
-          <div className="absolute -bottom-12 left-1/2 z-10 w-max -translate-x-1/2 text-center">
-            <motion.p key={p.slug} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="text-small">
-              <span className="font-semibold">{p.name}</span><span className="text-ash"> · {taka(p.price)}</span>
-            </motion.p>
-          </div>
+    <section className="relative flex min-h-[100svh] flex-col justify-end pt-24">
+      <div className="mx-auto grid w-full max-w-6xl items-end gap-10 px-5 pb-10 md:grid-cols-[1.25fr_1fr] md:pb-14">
+        <div>
+          <motion.p {...fade(0, ready)} className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-small text-ink/80">
+            <span aria-hidden className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70" /><span className="relative size-2 rounded-full bg-emerald-400" /></span>
+            {pieces.length} pieces on the rack
+          </motion.p>
+          <Title text="THE CULT" className="mt-6 text-[clamp(4rem,13vw,10rem)] font-extrabold leading-[0.85] tracking-[-0.05em]" />
+          <motion.p {...fade(0.35, ready)} className="mt-6 max-w-[32ch] text-lead text-ink/75">
+            Thrifted one of one, posted by the inch. For the few.
+          </motion.p>
+          <motion.div {...fade(0.5, ready)} className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/shop" className="press group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2 pl-6 pr-2 font-semibold text-void hover:bg-white">
+              Shop all
+              <span aria-hidden className="grid size-9 place-items-center rounded-full bg-void text-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45">→</span>
+            </Link>
+            <Link href="/#order" className="press glass whitespace-nowrap rounded-full px-6 py-3.5 font-semibold hover:bg-white/10">How to order</Link>
+          </motion.div>
         </div>
-      </div>
 
-      {/* foot: what it is · the action · the proof */}
-      <div className="mx-auto mt-14 grid w-full max-w-7xl items-end gap-6 px-5 pb-8 md:grid-cols-3 md:pb-10">
-        <motion.p {...fade(0.3, ready)} className="max-w-[34ch] text-center text-small text-ink/70 md:text-left">
-          Thrifted jackets, denim and graphics from Dhaka. Every piece exists once. Cash on delivery.
-        </motion.p>
-        <motion.div {...fade(0.45, ready)} className="flex justify-center">
-          <Link href="/shop" className="press group inline-flex items-center gap-3 whitespace-nowrap rounded-full bg-ink py-2 pl-7 pr-2 text-small font-semibold text-void shadow-deep hover:bg-white">
-            Shop all
-            <span aria-hidden className="grid size-10 place-items-center rounded-full bg-void text-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-45">
-              <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
-            </span>
+        {/* glass card: the piece on show changes every few seconds; hover holds it */}
+        <motion.div {...fade(0.3, ready)} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}
+          className="glass rounded-[2rem] p-3 md:justify-self-end md:w-[22rem]">
+          <Link href={`/product/${p.slug}`} className="relative block aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-white/5">
+            <AnimatePresence initial={false}>
+              <motion.div key={p.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1, transition: { duration: 0.8, ease } }} exit={{ opacity: 0, transition: { duration: 0.4 } }}>
+                <Img src={p.image} alt={p.name} fill priority sizes="352px" className="object-cover" />
+              </motion.div>
+            </AnimatePresence>
           </Link>
+          <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={p.slug} className="min-w-0" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.25, ease } }} exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}>
+                <p className="truncate font-semibold">{p.name}</p>
+                <p className="text-small text-ash">{taka(p.price)} · Chest {p.fit[0][1]}&quot;</p>
+              </motion.div>
+            </AnimatePresence>
+            <div className="flex shrink-0 gap-1.5" role="tablist" aria-label="Pieces">
+              {pieces.map((x, k) => (
+                <button key={x.slug} role="tab" aria-selected={k === i} aria-label={x.name} onClick={() => setI(k)}
+                  className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${k === i ? "w-5 bg-ink" : "w-1.5 bg-white/30 hover:bg-white/60"}`} />
+              ))}
+            </div>
+          </div>
         </motion.div>
-        <motion.p {...fade(0.55, ready)} className="text-center text-small text-ash md:text-right">
-          <span className="font-semibold text-ink">6,235</span> in the cult on Instagram
-        </motion.p>
       </div>
     </section>
   );

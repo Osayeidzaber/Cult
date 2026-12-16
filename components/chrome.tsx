@@ -50,8 +50,8 @@ export function Header() {
   }, [path]);
   const nav: [string, string][] = [["/shop", "Shop all"], ["/shop?c=New", "New in"], ["/#order", "How to order"]];
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 md:border-0 md:px-3 md:pt-3 ${tight || menu ? "border-white/10 bg-void md:bg-transparent" : "border-transparent"}`}>
-      <div className={`mx-auto flex h-14 w-full items-center justify-between px-4 md:h-auto md:rounded-full md:transition-[max-width,padding,background-color,box-shadow] md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] ${tight ? "md:max-w-3xl md:bg-panel/90 md:py-1.5 md:pl-4 md:pr-1.5 md:shadow-deep-sm md:ring-1 md:ring-white/10 md:backdrop-blur-xl" : "md:max-w-6xl md:py-3 md:pl-4 md:pr-2"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 md:border-0 md:px-3 md:pt-3 ${tight || menu ? "border-white/10 bg-void/70 backdrop-blur-xl md:bg-transparent md:backdrop-blur-none" : "border-transparent"}`}>
+      <div className={`mx-auto flex h-14 w-full items-center justify-between px-4 md:h-auto md:rounded-full md:transition-[max-width,padding,background-color,box-shadow] md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] ${tight ? "md:max-w-3xl md:py-1.5 md:pl-4 md:pr-1.5 md:glass" : "md:max-w-6xl md:py-3 md:pl-4 md:pr-2"}`}>
         <Link href="/" aria-label="THE CULT home" className="text-[1.05rem]"><Wordmark /></Link>
         <nav className="hidden items-center gap-1 text-small font-medium md:flex">
           {nav.map(([h, l]) => <Link key={h} href={h} className="rounded-full px-3.5 py-2 text-ink/70 transition-colors hover:bg-white/10 hover:text-ink">{l}</Link>)}
@@ -72,7 +72,7 @@ export function Header() {
       <AnimatePresence>
         {menu && (
           <motion.nav initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.22, ease } }} exit={{ opacity: 0, y: -8, transition: { duration: 0.14 } }}
-            className="border-t border-white/10 bg-void px-4 pb-5 pt-2 md:hidden">
+            className="glass glass-menu mx-3 mt-2 rounded-3xl p-2 md:hidden">
             {[...nav, ...categories.map((c) => [`/shop?c=${c}`, c] as [string, string])].map(([h, l]) => (
               <Link key={h} href={h} className="block rounded-xl px-2 py-3 text-lead font-semibold text-ink/90 hover:bg-white/5">{l}</Link>
             ))}
@@ -85,7 +85,7 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="wash mt-28">
+    <footer className="wash mx-3 mb-3 mt-28 rounded-[2rem]">
       <Mesh />
       <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-10 pt-14 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10 md:pt-16">
         <div>

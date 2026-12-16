@@ -20,8 +20,8 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="border-b border-white/10">
-        <div className="mx-auto grid max-w-6xl grid-cols-3 divide-x divide-white/10 px-2 sm:px-5">
+      <section>
+        <div className="glass mx-auto grid max-w-6xl grid-cols-3 divide-x divide-white/10 rounded-3xl sm:mx-auto mx-3">
           {([[6236, "", "in the cult"], [43, "K", "likes on one sweatshirt"], [0, "", "restocks, ever"]] as [number, string, string][]).map(([n, s, l]) => (
             <div key={l} className="px-3 py-8 text-center sm:py-10">
               <p className="text-title font-bold tabular-nums"><Count to={n} suffix={s} /></p>
@@ -29,11 +29,11 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <div className="overflow-hidden border-t border-white/10 bg-ink py-3 text-small font-bold tracking-[0.15em] text-void">
+        <div className="mt-6 overflow-hidden border-y border-white/10 bg-white/[0.04] py-3 text-ink backdrop-blur-md text-small font-bold tracking-[0.15em]">
           <div className="marquee">
             {[0, 1].map((k) => (
               <p key={k} aria-hidden={k === 1} className="flex shrink-0 gap-8 pr-8 whitespace-nowrap">
-                {["ONE OF ONE", "NO RESTOCKS", "MEASURED IN INCHES", "CASH ON DELIVERY", "DM TO CONFIRM", "FOR THE FEW 🇧🇩"].map((t) => <span key={t}>{t} ✦</span>)}
+                {["ONE OF ONE", "NO RESTOCKS", "MEASURED IN INCHES", "CASH ON DELIVERY", "DM TO CONFIRM", "FOR THE FEW"].map((t) => <span key={t}>{t} ✦</span>)}
               </p>
             ))}
           </div>
@@ -55,7 +55,7 @@ export default function Home() {
         <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {categories.map((c, i) => (
             <Rise key={c} i={i}>
-              <Link href={`/shop?c=${c}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-panel">
+              <Link href={`/shop?c=${c}`} className="group relative block aspect-[4/5] overflow-hidden rounded-3xl bg-panel ring-1 ring-white/10">
                 <Image src={cover[c]} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
                 <span aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(0_0_0/0.8)_0%,rgb(0_0_0/0.2)_45%,transparent_70%)]" />
                 <span className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-2 sm:inset-x-5 sm:bottom-5">
@@ -76,7 +76,7 @@ export default function Home() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {steps.map(([t, d], i) => (
             <Rise key={t} i={i}>
-              <Spot className="h-full rounded-3xl border border-white/10 bg-panel p-7">
+              <Spot className="glass h-full rounded-3xl p-7">
                 <span className="grid size-10 place-items-center rounded-full bg-ink text-small font-bold text-void">{i + 1}</span>
                 <p className="mt-8 text-lead font-bold">{t}</p>
                 <p className="mt-2 text-small text-ash">{d}</p>
