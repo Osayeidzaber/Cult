@@ -88,7 +88,7 @@ export function Shop({ initial = "All" }: { initial?: string }) {
       <p className="mt-6 text-small tabular-nums text-ash">{list.length} {list.length === 1 ? "piece" : "pieces"}</p>
 
       {/* cards slide to their new spot when the rack is filtered or sorted */}
-      <motion.div layout className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+      <motion.div layout className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {list.map((p, i) => (
             <motion.div key={p.slug} layout

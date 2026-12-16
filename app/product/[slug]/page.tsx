@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = bySlug((await params).slug);
   if (!p) notFound();
-  const more = products.filter((x) => x.slug !== p.slug).sort((a) => (a.category === p.category ? -1 : 1)).slice(0, 4);
+  const more = products.filter((x) => x.slug !== p.slug).sort((a) => (a.category === p.category ? -1 : 1)).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:pb-0 md:pt-28">
@@ -73,7 +73,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <section className="pt-24">
         <h2 className="text-title font-semibold">You might also like.</h2>
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
           {more.map((x, i) => <Rise key={x.slug} i={i}><ProductCard p={x} /></Rise>)}
         </div>
       </section>

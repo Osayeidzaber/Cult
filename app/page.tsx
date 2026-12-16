@@ -45,8 +45,8 @@ export default function Home() {
           <h2 className="text-title font-bold"><Heading text="Just dug out" /></h2>
           <Link href="/shop?c=New" className="whitespace-nowrap text-small font-semibold text-ash hover:text-ink">See all new →</Link>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
-          {fresh.slice(0, 8).map((p, i) => <Rise key={p.slug} i={i}><ProductCard p={p} /></Rise>)}
+        <div className="mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
+          {[...fresh, ...products.filter((p) => !p.isNew)].slice(0, 6).map((p, i) => <Rise key={p.slug} i={i}><ProductCard p={p} /></Rise>)}
         </div>
       </section>
 

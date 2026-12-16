@@ -18,13 +18,11 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <Link href={`/product/${p.slug}`} className="glass group block min-w-0 rounded-[1.25rem] p-1.5 transition-transform sm:rounded-[1.75rem] sm:p-2 duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5">
       <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-panel sm:rounded-3xl">
-        <Img src={p.image} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" style={p.pos ? { objectPosition: p.pos } : undefined}
+        <Img src={p.image} alt={p.name} fill sizes="(min-width:1024px) 33vw, 50vw" style={p.pos ? { objectPosition: p.pos } : undefined}
           className={`object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${p.status === "out" ? "opacity-60 grayscale" : ""}`} />
         {p.status === "out" ? (
           <span aria-hidden className="stamp absolute inset-0 m-auto grid h-fit w-fit place-items-center rounded-lg border-[3px] border-white bg-black/40 px-4 py-1 text-[1.6rem] font-extrabold tracking-[0.12em] text-white backdrop-blur-sm">SOLD</span>
-        ) : (
-          <div className="absolute left-2 top-2 sm:left-3 sm:top-3"><StatusPill p={p} /></div>
-        )}
+        ) : null}
       </div>
       <div className="min-w-0 px-1.5 pb-1.5 pt-2.5 sm:px-2 sm:pb-2 sm:pt-3">
         <h3 className="line-clamp-2 text-small font-semibold leading-snug transition-colors group-hover:text-white sm:text-body">{p.name}</h3>
